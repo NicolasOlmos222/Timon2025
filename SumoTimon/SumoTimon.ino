@@ -54,17 +54,19 @@ void setup() {
   IrReceiver.begin(pin_rec, ENABLE_LED_FEEDBACK);
   servoMotor.attach(3);
   //Acciones preparatorias:
-  ledAvisoFuncionamiento(200);
+  ledAvisoFuncionamiento(100);
   
   while (aprendiendo){
     crearRutina();
   }
+  digitalWrite(pin_led_aviso, HIGH);
   delay(5000);
   for(int i = 0; i < indice; i++){
     unsigned long comando = codigosGuardados[i];
 
     if (comando == 1){
             Serial.println("MOVIMIENTO 1");
+            servoMotor.write(0);
             movIzquierda(300, 255);
             movParar();
           }
@@ -75,26 +77,31 @@ void setup() {
           }
           else if (comando == 3){
             Serial.println("MOVIMIENTO 3");
+            servoMotor.write(180);
             movDerecha(300, 255);
             movParar();
           }
           else if (comando == 4){
             Serial.println("MOVIMIENTO 4");
+            servoMotor.write(0);
             movIzquierda(550, 255);
             movParar();
           }
           else if (comando == 6){
             Serial.println("MOVIMIENTO 6");
+            servoMotor.write(180);
             movDerecha(550, 255);
             movParar();
           }
           else if (comando == 7){
             Serial.println("MOVIMIENTO 7");
+            servoMotor.write(0);
             movIzquierda(800, 255);
             movParar();
           }
           else if (comando == 9){
             Serial.println("MOVIMIENTO 9");
+            servoMotor.write(180);
             movDerecha(800, 255);
             movParar();
           }
@@ -107,7 +114,7 @@ void loop() {
     movAdelante(300, 255);
   }else*/ if(!digitalRead(pin_smedder)){
     Serial.println("MEDIO DERECHA");
-    movAdelante(300, 255);
+    movAdelante2(255);
   }else if(!digitalRead(pin_sizq)){
     Serial.println("IZQUIERDA");
     servoMotor.write(0);
@@ -169,7 +176,7 @@ unsigned long crearRutina(){
           }
           else if (comando == 2){
             Serial.println("MOVIMIENTO 2");
-            movAdelante(300, 255);
+            movAdelante(400, 255);
             movParar();
           }
           else if (comando == 3){
@@ -300,4 +307,12 @@ void movAdelante(int tiempo,int vel){
   analogWrite(pin_motorder_R, vel); // Set speed (0-255)
   analogWrite(pin_motorder_L, 0);
   delay(tiempo);
+}
+void movAdelante2(int vel){
+  digitalWrite(pin_motorizq_EN, HIGH);
+  digitalWrite(pin_motorder_EN, HIGH);
+  analogWrite(pin_motorizq_R, vel); // Set speed (0-255)
+  analogWrite(pin_motorizq_L, 0);
+  analogWrite(pin_motorder_R, vel); // Set speed (0-255)
+  analogWrite(pin_motorder_L, 0);
 }
